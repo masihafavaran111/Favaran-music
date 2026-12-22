@@ -1,19 +1,17 @@
-
 :root {
-  --bg: #030507;
-  --bg-soft: #070b0f;
-
-  --cyan: #00eaff;
-  --cyan-soft: rgba(0, 234, 255, 0.12);
-  --blue: #008cff;
-
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.52);
-
-  --line: rgba(255, 255, 255, 0.09);
-  --glass: rgba(255, 255, 255, 0.045);
-
-  --radius: 24px;
+  --bg: #05090c;
+  --bg2: #080f13;
+  --surface: #0c171c;
+  --surface2: #101f25;
+  --cyan: #00e5d4;
+  --cyan2: #00aebd;
+  --blue: #087f91;
+  --ice: #d8ffff;
+  --white: #f1f8f8;
+  --muted: #829398;
+  --line: rgba(0,229,212,.23);
+  --glow: rgba(0,229,212,.16);
+  --radius: 0;
 }
 
 * {
@@ -28,52 +26,25 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-
-  color: var(--text);
-
-  font-family:
-    Tahoma,
-    Arial,
-    sans-serif;
-
+  padding-top: 85px;
+  color: var(--white);
+  font-family: Tahoma, Arial, sans-serif;
   background:
-    radial-gradient(
-      850px 500px at 50% -160px,
-      rgba(0, 234, 255, 0.105),
-      transparent 70%
-    ),
-    radial-gradient(
-      700px 600px at 100% 55%,
-      rgba(0, 100, 190, 0.075),
-      transparent 72%
-    ),
-    radial-gradient(
-      600px 500px at 0% 85%,
-      rgba(0, 234, 255, 0.045),
-      transparent 72%
-    ),
-    var(--bg);
-
+    radial-gradient(ellipse at 50% 0%, rgba(0,229,212,.11), transparent 45%),
+    radial-gradient(ellipse at 0% 75%, rgba(8,127,145,.10), transparent 40%),
+    linear-gradient(145deg, #05090c, #080e12 50%, #030608);
   overflow-x: hidden;
+  position: relative;
 }
 
 body::before {
   content: "";
-
   position: fixed;
   inset: 0;
-
   z-index: -1;
-
   pointer-events: none;
-
   background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.012),
-      transparent 25%,
-      rgba(0, 0, 0, 0.12)
-    );
+    linear-gradient(180deg, rgba(255,255,255,.012), transparent 25%, rgba(0,0,0,.12));
 }
 
 a {
@@ -82,281 +53,193 @@ a {
 
 .top-menu {
   position: fixed;
-
-  top: 18px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
+  inset: 0 0 auto;
   z-index: 9999;
-
+  min-height: 72px;
   display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(5,9,12,.91);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
 
-  gap: 5px;
-  padding: 6px;
+.top-menu::before {
+  content: "FAVARAN";
+  position: absolute;
+  right: 25px;
+  direction: ltr;
+  color: var(--cyan);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
 
-  width: max-content;
-  max-width: calc(100% - 24px);
-
-  background: rgba(12, 12, 12, 0.82);
-
-  border: 1px solid rgba(255, 255, 255, 0.10);
-
-  border-radius: 16px;
-
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+.top-menu::after {
+  content: "● ONLINE";
+  position: absolute;
+  left: 25px;
+  direction: ltr;
+  color: #60777c;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
 .top-menu a {
-  display: block;
-
-  padding: 10px 25px;
-
-  color: rgba(255, 255, 255, 0.60);
-
+  position: relative;
+  color: #a7b6ba;
   text-decoration: none;
-
-  font-size: 16px;
-  font-weight: 600;
-
-  border-radius: 11px;
-
-  transition: 0.2s ease;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  transition: .25s ease;
 }
 
 .top-menu a:hover {
-  color: #fff;
-
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--cyan);
+  border-color: var(--line);
+  background: rgba(0,229,212,.05);
 }
 
 h1 {
   position: relative;
-
   width: fit-content;
   max-width: calc(100% - 30px);
-
-  margin: 125px auto 16px;
-
-  color: transparent;
-
-  background:
-    linear-gradient(
-      135deg,
-      #00eaff 0%,
-      #54efff 36%,
-      #ffffff 68%,
-      #9eefff 100%
-    );
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  filter:
-    drop-shadow(
-      0 0 20px rgba(0, 234, 255, 0.08)
-    );
-
-  font-size: clamp(38px, 8vw, 64px);
+  margin: 75px auto 16px;
+  color: var(--ice);
+  font-size: clamp(32px, 7vw, 64px);
   font-weight: 900;
-
-  line-height: 1;
-  letter-spacing: -2.8px;
-
+  line-height: 1.5;
+  letter-spacing: -2px;
   text-align: center;
+  text-shadow: 0 0 30px rgba(0,229,212,.13);
 }
 
 h1::after {
-  content: "";
-
+  content: "MASIHA FAVARAN / DISCOGRAPHY";
   display: block;
-
-  width: 46px;
-  height: 2px;
-
-  margin: 16px auto 0;
-
-  border-radius: 99px;
-
-  background: var(--cyan);
-
-  box-shadow:
-    0 0 18px rgba(0, 234, 255, 0.55);
+  direction: ltr;
+  width: fit-content;
+  margin: 12px auto 0;
+  color: var(--cyan);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: none;
 }
 
 body > p {
   width: min(620px, calc(100% - 40px));
-
   margin: 0 auto 42px;
-
   color: var(--muted);
-
   font-size: 12px;
   line-height: 1.9;
-
-  letter-spacing: 0.5px;
-
+  letter-spacing: .5px;
   text-align: center;
 }
 
 .container {
   width: 100%;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 14px;
-
   padding: 0 0 80px;
 }
 
 .track {
   position: relative;
-
-  width: min(92%, 620px);
-  min-height: 98px;
-
+  isolation: isolate;
+  width: min(92%, 680px);
+  min-height: 112px;
   display: flex;
   align-items: center;
-
-  gap: 17px;
-
-  padding: 13px;
-
+  gap: 18px;
+  padding: 14px;
   overflow: hidden;
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.065),
-      rgba(255, 255, 255, 0.028) 48%,
-      rgba(0, 234, 255, 0.018)
-    );
-
-  box-shadow:
-    0 22px 60px rgba(0, 0, 0, 0.46),
-    0 1px 0 rgba(255, 255, 255, 0.055) inset;
-
-  isolation: isolate;
+  border: 1px solid rgba(0,229,212,.20);
+  background: linear-gradient(145deg, rgba(13,25,30,.97), rgba(5,10,13,.98));
+  box-shadow: 0 20px 55px rgba(0,0,0,.4), 0 0 25px rgba(0,229,212,.025);
+  transition: .3s ease;
 }
 
 .track::before {
   content: "";
-
   position: absolute;
-
   top: 0;
   left: 20px;
   right: 20px;
-
   height: 1px;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.17),
-      transparent
-    );
-
-  opacity: 0.7;
-
+  background: linear-gradient(90deg, transparent, rgba(0,229,212,.35), transparent);
   pointer-events: none;
 }
 
 .track::after {
   content: "";
-
   position: absolute;
-
   width: 220px;
   height: 220px;
-
   top: -145px;
   right: -100px;
-
   border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(0, 234, 255, 0.055),
-      transparent 70%
-    );
-
+  background: radial-gradient(circle, rgba(0,229,212,.09), transparent 70%);
   pointer-events: none;
+}
+
+.track:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 20px 55px rgba(0,0,0,.45), 0 0 28px rgba(0,229,212,.08);
 }
 
 .cover {
   position: relative;
-
   z-index: 2;
-
-  width: 70px;
-  height: 70px;
-
-  flex: 0 0 70px;
-
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
   display: block;
-
   object-fit: cover;
-
-  border: 1px solid rgba(255, 255, 255, 0.13);
-
-  border-radius: 18px;
-
+  border: 1px solid rgba(0,229,212,.35);
   background: #080c0f;
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(0, 0, 0, 0.2);
-
+  box-shadow: 0 12px 30px rgba(0,0,0,.55);
   user-select: none;
+  transition: .3s ease;
+}
+
+.track:hover .cover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(0,229,212,.15);
 }
 
 .info {
   position: relative;
-
   z-index: 3;
-
   flex: 1;
   min-width: 0;
-
-  text-align: left;
+  text-align: right;
 }
 
 .title {
-  margin: 0 0 8px;
-
-  color: #fff;
-
-  font-size: 16px;
-  font-weight: 750;
-
-  line-height: 1.3;
-
-  letter-spacing: -0.2px;
+  margin: 0 0 12px;
+  color: var(--ice);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.7;
+  letter-spacing: -.2px;
 }
 
 .title a {
-  color: #fff;
-
+  color: var(--ice);
   text-decoration: none;
-
-  transition: color 0.2s ease;
+  transition: color .2s ease;
 }
 
 .title a:hover {
@@ -367,7 +250,6 @@ body > p {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-
   gap: 7px;
 }
 
@@ -375,49 +257,23 @@ body > p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  min-height: 23px;
-
-  padding: 4px 10px;
-
-  border: 1px solid rgba(0, 234, 255, 0.09);
-
-  border-radius: 999px;
-
-  color: rgba(0, 234, 255, 0.88);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(0, 234, 255, 0.065),
-      rgba(0, 130, 255, 0.025)
-    );
-
+  min-height: 30px;
+  padding: 6px 13px;
+  border: 1px solid rgba(0,229,212,.22);
+  color: var(--cyan);
+  background: rgba(0,229,212,.055);
   text-decoration: none;
-
   font-size: 10px;
-  font-weight: 600;
-
-  line-height: 1;
-
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  font-weight: bold;
+  line-height: 1.5;
+  transition: .25s ease;
 }
 
 .btns a:hover {
-  color: #fff;
-
-  background:
-    rgba(0, 234, 255, 0.105);
-
-  border-color:
-    rgba(0, 234, 255, 0.2);
-
-  box-shadow:
-    0 0 18px rgba(0, 234, 255, 0.055);
+  color: #041012;
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0,229,212,.16);
 }
 
 .track a {
@@ -429,120 +285,83 @@ body > p {
 }
 
 ::-webkit-scrollbar-track {
-  background: #020405;
+  background: #05090c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 234, 255, 0.35),
-      rgba(0, 100, 160, 0.25)
-    );
-
-  border-radius: 99px;
-
-  border: 2px solid #020405;
+  background: #087f91;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background:
-    rgba(0, 234, 255, 0.55);
+  background: var(--cyan);
 }
 
 @media (max-width: 600px) {
   body {
+    padding-top: 72px;
     padding-bottom: 60px;
-
-    background:
-      radial-gradient(
-        600px 350px at 50% -100px,
-        rgba(0, 220, 255, 0.105),
-        transparent 70%
-      ),
-      radial-gradient(
-        500px 450px at 100% 80%,
-        rgba(0, 70, 150, 0.08),
-        transparent 70%
-      ),
-      var(--bg);
   }
 
   .top-menu {
-    top: 11px;
-
+    min-height: 65px;
     gap: 2px;
+    padding: 10px 5px;
+  }
 
-    padding: 5px;
+  .top-menu::before {
+    display: none;
+  }
 
-    border-radius: 15px;
+  .top-menu::after {
+    left: 7px;
+    font-size: 7px;
   }
 
   .top-menu a {
-    padding: 9px 14px;
-
-    font-size: 13px;
+    padding: 8px 9px;
+    font-size: 10px;
   }
 
   h1 {
     max-width: calc(100% - 24px);
-
-    margin-top: 94px;
-
+    margin-top: 48px;
     margin-bottom: 13px;
-
-    font-size: 40px;
-
-    letter-spacing: -2.2px;
+    font-size: 36px;
+    letter-spacing: -1.5px;
   }
 
   h1::after {
-    width: 40px;
-
-    margin-top: 13px;
+    font-size: 8px;
+    letter-spacing: 3px;
   }
 
   body > p {
     width: calc(100% - 40px);
-
     margin-bottom: 31px;
-
     font-size: 11px;
-
-    line-height: 1.8;
   }
 
   .container {
     gap: 12px;
-
     padding-bottom: 60px;
   }
 
   .track {
     width: calc(100% - 22px);
-
-    min-height: 88px;
-
+    min-height: 94px;
     gap: 13px;
-
     padding: 11px;
-
-    border-radius: 21px;
   }
 
   .cover {
-    width: 62px;
-    height: 62px;
-
-    flex-basis: 62px;
-
-    border-radius: 16px;
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
   }
 
   .title {
-    margin-bottom: 6px;
-
-    font-size: 15px;
+    margin-bottom: 7px;
+    font-size: 14px;
   }
 
   .btns {
@@ -550,71 +369,57 @@ body > p {
   }
 
   .btns a {
-    min-height: 20px;
-
-    padding: 3px 8px;
-
+    min-height: 27px;
+    padding: 5px 9px;
     font-size: 9px;
   }
 }
 
 @media (max-width: 380px) {
-  .top-menu {
-    max-width: calc(100% - 12px);
+  .top-menu a {
+    padding: 7px 7px;
+    font-size: 9px;
   }
 
-  .top-menu a {
-    padding: 8px 10px;
-
-    font-size: 11px;
+  .top-menu::after {
+    display: none;
   }
 
   h1 {
-    font-size: 35px;
-
-    letter-spacing: -1.8px;
+    font-size: 31px;
   }
 
   .track {
     width: calc(100% - 16px);
-
-    min-height: 84px;
-
-    gap: 11px;
-
-    padding: 10px;
-
-    border-radius: 19px;
+    min-height: 86px;
+    gap: 10px;
+    padding: 9px;
   }
 
   .cover {
-    width: 58px;
-    height: 58px;
-
-    flex-basis: 58px;
-
-    border-radius: 14px;
+    width: 59px;
+    height: 59px;
+    flex-basis: 59px;
   }
 
   .title {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .btns a {
-    padding-left: 7px;
-    padding-right: 7px;
+    padding: 4px 7px;
+    font-size: 8px;
   }
 }
 
 @media (max-width: 330px) {
   .top-menu a {
-    padding: 7px 8px;
-
+    padding: 7px 6px;
     font-size: 9px;
   }
 
   h1 {
-    font-size: 31px;
+    font-size: 28px;
   }
 
   .track {
@@ -624,7 +429,6 @@ body > p {
   .cover {
     width: 54px;
     height: 54px;
-
     flex-basis: 54px;
   }
 }
@@ -635,7 +439,8 @@ body > p {
   }
 
   *,
-  *::before {
+  *::before,
+  *::after {
     transition: none !important;
   }
 }
