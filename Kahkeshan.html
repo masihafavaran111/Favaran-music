@@ -115,7 +115,7 @@ async function addView(){
   const { data, error } = await supabase
     .from("tracks")
     .select("views")
-    .eq("id", 5)
+    .eq("id", 9)
     .single();
 
   if(error){
@@ -128,7 +128,7 @@ async function addView(){
     .update({
       views: data.views + 1
     })
-    .eq("id", 5);
+    .eq("id", 9);
 
   if(updateError){
     console.log("UPDATE ERROR:", updateError);
@@ -150,7 +150,7 @@ async function showViews(){
   const { data, error } = await supabase
     .from("tracks")
     .select("views")
-    .eq("id", 5)
+    .eq("id", 9)
     .single();
 
   if(error){
