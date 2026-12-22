@@ -127,7 +127,7 @@ body::after {
 }
 
 .box::before {
-  content: "MF";
+  content: "Favaran";
   position: absolute;
   top: 0;
   left: 12px;
@@ -195,7 +195,7 @@ h1::after {
 }
 
 .bio-photo::after {
-  content: "MF / 001";
+  content: "Favaran";
   position: absolute;
   bottom: 15px;
   left: 15px;
