@@ -230,18 +230,7 @@ h1::after {
   margin-bottom: 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-}
 
-.new-music-title::after {
-  content: " / LATEST RELEASE";
-  direction: ltr;
-  display: inline-block;
-  color: var(--cyan);
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-right: 10px;
-}
 
 .new-music-card {
   display: block;
