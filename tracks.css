@@ -81,7 +81,7 @@ a {
 }
 
 .top-menu::after {
-  content: "● ONLINE";
+  content: "● MasiFavi";
   position: absolute;
   left: 25px;
   direction: ltr;
