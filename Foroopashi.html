@@ -66,7 +66,7 @@ async function addView(){
   const { data, error } = await supabase  
     .from("tracks")  
     .select("views")  
-    .eq("id",3)  
+    .eq("id",8)  
     .single();  
   
   if(error){  
