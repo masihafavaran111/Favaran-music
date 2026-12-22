@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="music.css">
+<title>Anhedonia | مسیحا فوران</title>
+<meta name="description" content="Anhedonia — Masiha Favaran.">
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="index.html">بیوگرافی</a>
+  <a href="tracks.html">لیست‌موزیک‌ها</a>
+  <a href="album.html">آلبوم‌ها</a>
+</div>
+
+<div class="box">
+
+  <div class="header">
+    <div>Masiha Favaran</div>
+    <div>Anhedonia</div>
+    <div class="release-date">21 / 12 / 1405</div>
+  </div>
+
+  <img src="Anhedonia.webp" alt="Anhedonia Cover - Masiha Favaran">
+
+  <audio controls preload="metadata">
+    <source src="Anhedonia.mp3" type="audio/mpeg">
+    مرورگر شما از پخش فایل صوتی پشتیبانی نمی‌کند.
+  </audio>
+
+  <a class="download" href="Anhedonia.mp3" download>
+    Download High Quality
+  </a>
+
+  <div id="viewCount">
+    بازدید: درحال محاسبه بازدید
+  </div>
+
+  <div class="lyrics">
+    <h2>Lyrics</h2>
+
+    <span class="section">Verse 1</span>
+
+    هیچکس‌ حرفامو حالیش نی‌<br>
+    خودمم حال نمیکنم با هیچکی<br>
+    ادمای‌ این شهر بد کصخل شدن<br>
+    از رنج هم حال میکنن سادیسمی<br>
+    <br>
+    بع کسی زنگ میزنم‌ میخاد زود‌قطع کنه<br>
+    سیگارام‌ تو پاکت میشه end and over<br>
+    از خونه فراری بیشتر بیرونم<br>
+    چون دیگه خونه نی‌ خود زندان شده<br>
+    <br>
+    اومد هرکی پلوم‌ قلبمو گایید رفت<br>
+    دلم میگیره هوا میشه تاریک‌تر<br>
+    شبا میزنم توی خیابونا<br>
+    هرچی حالم باشه بدتر سرعت‌ پایین‌تر<br>
+    <br>
+    چلوندن‌ زخما دوپامین میده بهم<br>
+    الگوش‌ منم اونی که پیشته<br>
+    مغز شروع جر و بحث کردن<br>
+    تقصیر‌ قلبم بوده میمونه که چی بگه<br>
+    <br>
+    بجا دستات میگیرم فرمونو‌<br>
+    این حال نداره دوا درمونو‌<br>
+    با اینکه‌ میگم بی حس‌و‌حالم<br>
+    <br>
+    دل نمیدم چون ازم دلی نمونده<br>
+    به هر دلی دل دادی تو شهر دلی نمونده<br>
+    مامان میگه نکش‌ عذاب وجدان دارم<br>
+    چون توی این تنهایی برام کاری نمونده<br>
+    <br>
+    از وقتی شعر مینوسم میاد هرشب بارون<br>
+    <br>
+    چی بشه بخندم خیلی به ندرت<br>
+    همه‌کارا‌ت‌فول‌بود به من ندادی مهلت<br>
+    هروقتم‌ غم‌زده شدی بیا پای‌ موزیکام‌<br>
+    میفهمی‌ کل مدت چی بهت میگفتم<br>
+    <br>
+    زیبا ترین چشما اشکی ترینن‌<br>
+    دوستت دارم،همه توی مستی همینن<br>
+    بهت گفتم از لحاظ قلبی ضعیف‌ام<br>
+    ولی اعضا تنت عاشق حرف و حدیث‌ان<br>
+    <br>
+
+    <span class="section">Chorus</span>
+
+    بجا دستات میگیرم فرمونو‌<br>
+    این حال نداره دوا درمونو‌<br>
+    با اینکه‌ میگم بی حس‌و‌حالم<br>
+
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+  "https://mzavzvvyowlvechemkdo.supabase.co",
+  "sb_publishable_HgJ3Y88QZRXOT976GJrjRg_XlPpUdg-"
+);
+
+const TRACK_ID = 13;
+const STORAGE_KEY = "Anhedonia_viewed";
+
+async function addView() {
+  if (localStorage.getItem(STORAGE_KEY)) return;
+
+  const { data, error } = await supabase
+    .from("tracks")
+    .select("views")
+    .eq("id", TRACK_ID)
+    .single();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const { error: updateError } = await supabase
+    .from("tracks")
+    .update({
+      views: (data.views || 0) + 1
+    })
+    .eq("id", TRACK_ID);
+
+  if (updateError) {
+    console.error(updateError);
+    return;
+  }
+
+  localStorage.setItem(STORAGE_KEY, "true");
+}
+
+async function showViews() {
+  const { data, error } = await supabase
+    .from("tracks")
+    .select("views")
+    .eq("id", TRACK_ID)
+    .single();
+
+  const viewElement = document.getElementById("viewCount");
+
+  if (error) {
+    viewElement.textContent = "خطا در دریافت بازدید";
+    return;
+  }
+
+  viewElement.textContent = "بازدید: " + (data.views || 0);
+}
+
+(async () => {
+  await addView();
+  await showViews();
+})();
+</script>
+
+</body>
+</html>
