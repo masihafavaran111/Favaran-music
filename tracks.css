@@ -123,7 +123,7 @@ h1 {
 }
 
 h1::after {
-  content: "MASIHA FAVARAN / DISCOGRAPHY";
+  content: "MASIHA FAVARAN / MusicList";
   display: block;
   direction: ltr;
   width: fit-content;
