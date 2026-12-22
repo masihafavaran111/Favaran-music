@@ -57,6 +57,7 @@ a {
   z-index: 9999;
   min-height: 72px;
   display: flex;
+  flex-direction: row-reverse;
   justify-content: center;
   align-items: center;
   gap: 12px;
